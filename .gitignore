@@ -1,0 +1,19 @@
+# Xcode
+.DS_Store
+*/build/
+build/
+DerivedData/
+*.xcuserstate
+project.xcworkspace/xcuserdata/
+*.xcuserdatad
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Fastlane / CocoaPods
+Pods/
+*.ipa
+*.dSYM.zip
+*.dSYM
