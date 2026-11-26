@@ -267,7 +267,7 @@ public final class CameraService: NSObject {
                 reasonDescription = "Camera đang được ứng dụng khác sử dụng"
             case .videoDeviceNotAvailableWithMultipleForegroundApps:
                 reasonDescription = "Chế độ đa cửa sổ không hỗ trợ camera"
-            @unknown default:
+            default:
                 reasonDescription = "Nguyên nhân không xác định"
             }
         }

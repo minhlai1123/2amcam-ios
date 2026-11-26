@@ -114,7 +114,7 @@ public final class FilmPipeline {
             guard let finalJpegData = ciContext.jpegRepresentation(
                 of: grainedImage,
                 colorSpace: colorSpace,
-                options: [CIImageRepresentationOption(rawValue: kCGImageDestinationLossyFactor as String): self.configuration.jpegQuality]
+                options: [CIImageRepresentationOption(rawValue: "kCGImageDestinationLossyFactor"): self.configuration.jpegQuality]
             ) else {
                 // Fallback an toàn về ảnh gốc nếu render thất bại
                 let durationMs = (CFAbsoluteTimeGetCurrent() - startTime) * 1000.0

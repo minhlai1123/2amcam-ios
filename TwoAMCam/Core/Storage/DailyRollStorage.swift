@@ -91,7 +91,7 @@ public final class DailyRollStorage {
             }
 
             // 2. Tạo tên file duy nhất chống collision
-            var baseFileName = "IMG_\(fileTimestampFormatter.string(from: date))"
+            let baseFileName = "IMG_\(fileTimestampFormatter.string(from: date))"
             var targetURL = dayDirectory.appendingPathComponent("\(baseFileName).jpg")
             var counter = 1
             while fileManager.fileExists(atPath: targetURL.path) {

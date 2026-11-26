@@ -10,6 +10,7 @@ import Foundation
 import Combine
 import AVFoundation
 import UIKit
+import SwiftUI
 
 @MainActor
 public final class CameraViewModel: ObservableObject, CameraServiceDelegate {
