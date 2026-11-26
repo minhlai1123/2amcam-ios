@@ -24,11 +24,13 @@
     <string>2AM Cam cần quyền truy cập Camera để chụp ảnh flash trực tiếp phong cách film ban đêm.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>2AM Cam cần quyền truy cập Thư viện ảnh để lưu ảnh đã chụp vào máy.</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>2AM Cam cần quyền lưu ảnh đã chụp vào Thư viện ảnh của bạn.</string>
     <key>UILaunchScreen</key>
     <dict/>
     <key>UIRequiredDeviceCapabilities</key>
     <array>
-        <string>armv7</string>
+        <string>arm64</string>
     </array>
     <key>UISupportedInterfaceOrientations</key>
     <array>

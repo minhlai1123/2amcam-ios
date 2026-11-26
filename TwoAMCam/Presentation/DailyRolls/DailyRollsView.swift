@@ -154,9 +154,9 @@ private struct ThumbnailCell: View {
         DispatchQueue.global(qos: .userInitiated).async {
             guard let imageSource = CGImageSourceCreateWithURL(photo.fileURL as CFURL, nil) else { return }
             let options: [CFString: Any] = [
-                kCGImageSourceThumbnailMaxPixelSize: 300,
-                kCGImageSourceCreateThumbnailFromImageAlways: true,
-                kCGImageSourceCreateThumbnailWithTransform: true
+                kCGImageSourceThumbnailMaxPixelSize: 300 as NSNumber,
+                kCGImageSourceCreateThumbnailFromImageAlways: true as NSNumber,
+                kCGImageSourceCreateThumbnailWithTransform: true as NSNumber
             ]
             if let cgImage = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, options as CFDictionary) {
                 let uiImage = UIImage(cgImage: cgImage)

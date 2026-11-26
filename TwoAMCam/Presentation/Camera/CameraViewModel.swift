@@ -24,6 +24,18 @@ public final class CameraViewModel: ObservableObject, CameraServiceDelegate {
     @Published public var showFlashFeedback: Bool = false
     @Published public var alertMessage: String? = nil
 
+    public var statusMessage: String {
+        switch serviceState {
+        case .uninitialized: return "Chưa khởi tạo"
+        case .unauthorized: return "Chưa cấp quyền Camera"
+        case .configuring: return "Đang cấu hình..."
+        case .running: return "Sẵn sàng"
+        case .interrupted(let reason): return reason
+        case .stopped: return "Đã dừng"
+        case .failed(let err): return err
+        }
+    }
+
     public let cameraService: CameraService
 
     public init(cameraService: CameraService = CameraService()) {
@@ -140,11 +152,15 @@ public final class CameraViewModel: ObservableObject, CameraServiceDelegate {
     }
 
     // MARK: - CameraServiceDelegate
-    public func cameraService(_ service: CameraService, didChangeState state: CameraServiceState) {
-        self.serviceState = state
+    nonisolated public func cameraService(_ service: CameraService, didChangeState state: CameraServiceState) {
+        Task { @MainActor in
+            self.serviceState = state
+        }
     }
 
-    public func cameraService(_ service: CameraService, didUpdateFlashAvailability isAvailable: Bool) {
-        self.isFlashAvailable = isAvailable
+    nonisolated public func cameraService(_ service: CameraService, didUpdateFlashAvailability isAvailable: Bool) {
+        Task { @MainActor in
+            self.isFlashAvailable = isAvailable
+        }
     }
 }

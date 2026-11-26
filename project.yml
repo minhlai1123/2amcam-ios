@@ -1,0 +1,33 @@
+name: TwoAMCam
+options:
+  bundleIdPrefix: com.twoamcam
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  groupSortPosition: top
+
+targets:
+  TwoAMCam:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: TwoAMCam
+        createIntermediateGroups: true
+        excludes:
+          - "Info.plist"
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.twoamcam.app
+      PRODUCT_NAME: TwoAMCam
+      INFOPLIST_FILE: TwoAMCam/Info.plist
+      GENERATE_INFOPLIST_FILE: NO
+      CURRENT_PROJECT_VERSION: 1
+      MARKETING_VERSION: "1.0.0"
+      DEVELOPMENT_TEAM: ""
+      CODE_SIGN_IDENTITY: ""
+      CODE_SIGNING_REQUIRED: NO
+      CODE_SIGNING_ALLOWED: NO
+      TARGETED_DEVICE_FAMILY: "1,2" # iPhone and iPad
+      SWIFT_VERSION: "5.9"
+      ENABLE_PREVIEWS: YES
+      GENERATE_PROFILING_CODE: NO

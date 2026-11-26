@@ -1,0 +1,92 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Build & Package IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: |
+          if ! command -v xcodegen &> /dev/null; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode Project
+        run: |
+          xcodegen generate
+
+      - name: Build App for iOS Device (Unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project TwoAMCam.xcodeproj \
+            -scheme TwoAMCam \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES > build.log 2>&1 || {
+              echo "=== XCODEBUILD FAILED ==="
+              tail -n 80 build.log
+              ERRORS=$(grep -i "error:" build.log | tr '\n' ' ' | cut -c 1-500)
+              echo "::error::Xcodebuild failure: $ERRORS"
+              exit 1
+            }
+
+      - name: Upload Build Log on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build.log
+
+      - name: Package TwoAMCam.ipa
+        run: |
+          mkdir -p build/Payload
+          cp -R build/DerivedData/Build/Products/Release-iphoneos/TwoAMCam.app build/Payload/
+          cd build
+          zip -r -q TwoAMCam.ipa Payload
+          cd ..
+          ls -lh build/TwoAMCam.ipa
+
+      - name: Upload IPA as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TwoAMCam-iOS-IPA
+          path: build/TwoAMCam.ipa
+          retention-days: 14
+
+      - name: Create or Update GitHub Release
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "2AM Cam iOS v1.0.0 (iOS 16+)"
+          draft: false
+          prerelease: false
+          make_latest: true
+          files: build/TwoAMCam.ipa
+          body: |
+            ## 📷 2AM Cam - Bản Cài Đặt iOS (IPA)
+            - Native AVFoundation Camera Engine với Flash & Focus Lock.
+            - Custom Film Processing Pipeline (CoreImage + Metal acceleration).
+            - Offline Local Daily Rolls Storage.
+            - Tương thích hoàn toàn với iOS 16.0+ (bao gồm iPhone 8 Plus, iPhone X trở lên) và iOS 17+.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
